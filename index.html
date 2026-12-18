@@ -1364,6 +1364,47 @@
             text-decoration: none; line-height: 1; padding: 0 8px;
         }
         #result-screen .gank-support-button img { display: block; flex: 0 0 auto; width: clamp(44px,15vw,88px); height: auto; max-width: 42%; max-height: 80%; object-fit: contain; border-radius: 4px; -webkit-clip-path: inset(0 round 4px); clip-path: inset(0 round 4px); }
+
+        /* Keep both result-screen support links the same size without shrinking the pair. */
+        #result-screen .result-right > .support-zone {
+            display: flex; width: 100%; max-height: none; min-height: 0; flex: 0 0 auto;
+            flex-wrap: nowrap; align-items: center; justify-content: center; gap: 10px;
+            margin: 6px 0 0; transform: none;
+        }
+        #result-screen .result-right > .support-zone > .gank-support-button,
+        #result-screen .result-right > .support-zone > .kofi-result-button {
+            display: inline-flex; flex: 1 1 0; width: calc(50% - 5px); max-width: 240px; min-width: 0;
+            height: 46px; min-height: 46px; box-sizing: border-box; align-items: center; justify-content: center;
+            padding: 0 10px !important; border-radius: 6px; overflow: hidden; white-space: nowrap;
+            font-size: clamp(11px,1.25vw,15px) !important; line-height: 1; font-weight: 700;
+        }
+        #result-screen .result-right > .support-zone > .gank-support-button img {
+            width: clamp(40px,5.5vw,58px); max-width: 31%; max-height: 78%;
+        }
+        #result-screen .result-right > .support-zone > .gank-support-button .gank-cta,
+        #result-screen .result-right > .support-zone > .gank-support-button .gank-logo-fallback {
+            font-size: clamp(10px,1.1vw,14px) !important;
+        }
+
+        @media (max-width: 768px), (pointer: coarse) {
+            #result-screen .result-right > .support-zone { gap: 7px; margin-top: 4px; }
+            #result-screen .result-right > .support-zone > .gank-support-button,
+            #result-screen .result-right > .support-zone > .kofi-result-button {
+                max-width: 240px; height: 38px; min-height: 38px; padding: 0 6px !important;
+                font-size: clamp(10px,2.6vw,13px) !important;
+            }
+            #result-screen .result-right > .support-zone > .gank-support-button img { width: clamp(36px,11vw,50px); }
+            #result-screen .result-right > .support-zone > .gank-support-button .gank-cta,
+            #result-screen .result-right > .support-zone > .gank-support-button .gank-logo-fallback {
+                font-size: clamp(9px,2.3vw,12px) !important;
+            }
+        }
+        @media (max-width: 900px) and (orientation: landscape) {
+            #result-screen .result-right > .support-zone > .gank-support-button,
+            #result-screen .result-right > .support-zone > .kofi-result-button {
+                height: 34px; min-height: 34px; font-size: clamp(9px,1.6vw,12px) !important;
+            }
+        }
         @media (max-width: 650px) and (orientation: landscape) {
             #menu-main-content .home-community .home-support > .kofi-button-slot {
                 flex-basis: min(236px,46vw) !important; width: min(236px,46vw) !important; height: clamp(38px,12vw,52px) !important;
